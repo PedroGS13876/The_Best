@@ -8,7 +8,7 @@ import CatalogPage from './pages/CatalogPage';
 import SolucoesPage from './pages/SolucoesPage';
 import ProjetosPage from './pages/ProjetosPage';
 import SobrePage from './pages/SobrePage';
-import Calculadora from './pages/Calculadora';
+import Simulações from './pages/Simulações';
 import { COMPANY_INFO } from './data/siteData';
 
 export default function App() {
@@ -46,8 +46,8 @@ export default function App() {
         return <ProjetosPage onOpenQuote={openQuote} />;
       case '/sobre':
         return <SobrePage onOpenQuote={openQuote} />;
-      case '/calculadora':
-        return <Calculadora onOpenQuote={openQuote} />;
+      case '/Simulações':
+        return <Simulações onOpenQuote={openQuote} />;
       default:
         return <Home navigate={navigate} onOpenQuote={openQuote} />;
     }

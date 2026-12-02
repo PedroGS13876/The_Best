@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Soluções & Tech', path: '/solucoes' },
   { label: 'Projetos', path: '/projetos' },
   { label: 'Sobre', path: '/sobre' },
-  { label: 'Calculadora', path: '/calculadora'},
+  { label: 'Simulações', path: '/Simulações'},
 ];
 
 export default function Navbar({ currentPath, navigate, onOpenQuote }) {
