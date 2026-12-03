@@ -141,6 +141,63 @@ export const CONTEUDO_ROTAS = {
     ],
   },
 
+    // NR-12 - SEGURANÇA EM MÁQUINAS E EQUIPAMENTOS
+  nr12: {
+    badge: 'SEGURANÇA EM MÁQUINAS E EQUIPAMENTOS',
+
+    titulo: 'Adequação à NR-12: segurança e proteção de máquinas e equipamentos',
+
+    subtitulo:
+      'Avaliamos máquinas e equipamentos, identificamos riscos operacionais e desenvolvemos soluções técnicas para proteger trabalhadores, adequar sistemas de segurança e melhorar as condições de operação.',
+
+    dorVsSolucao: [
+      {
+        dor: 'Máquinas com partes móveis expostas, oferecendo riscos de cortes, esmagamentos e aprisionamentos.',
+        solucao: 'Análise de riscos e implementação de proteções físicas, como grades, barreiras e dispositivos de segurança.',
+      },
+      {
+        dor: 'Ausência ou inadequação de dispositivos de segurança, sensores e sistemas de parada de emergência.',
+        solucao: 'Avaliação e adequação dos sistemas de segurança, incluindo intertravamentos, sensores e dispositivos de parada.',
+      },
+      {
+        dor: 'Falta de documentação técnica, procedimentos e registros relacionados à segurança das máquinas.',
+        solucao: 'Elaboração e organização de documentação técnica, inventários, apreciações de risco e procedimentos de operação.',
+      },
+    ],
+
+    frentesAtuacao: [
+      {
+        titulo: 'Análise de Riscos',
+        desc: 'Identificação de perigos, avaliação de riscos e definição de medidas de prevenção para máquinas e equipamentos.',
+      },
+      {
+        titulo: 'Proteções Físicas',
+        desc: 'Adequação de proteções fixas e móveis, grades de segurança e barreiras de proteção.',
+      },
+      {
+        titulo: 'Sistemas de Segurança',
+        desc: 'Avaliação e adequação de sensores, intertravamentos, comandos e dispositivos de parada de emergência.',
+      },
+      {
+        titulo: 'Documentação Técnica',
+        desc: 'Inventário de máquinas, apreciação de riscos, procedimentos de segurança e documentação técnica aplicável.',
+      },
+    ],
+
+    espacosImagem: [
+      {
+        id: 'nr12-protecao-maquinas',
+        legenda: 'Espaço para foto: Proteções físicas e adequação de máquinas conforme NR-12.',
+        proporcao: 'aspect-[4/3]',
+      },
+      {
+        id: 'nr12-sistema-seguranca',
+        legenda: 'Espaço para foto: Sistemas de segurança, sensores e dispositivos de proteção.',
+        proporcao: 'aspect-[4/3]',
+      },
+    ],
+  },
+
   // NR-35
   nr35: {
     badge: 'SEGURANÇA EM TRABALHO EM ALTURA',
