@@ -1,3 +1,4 @@
+// src/App.jsx
 import React, { useState, useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
 import Navbar from './components/Navbar';
@@ -8,7 +9,9 @@ import CatalogPage from './pages/CatalogPage';
 import SolucoesPage from './pages/SolucoesPage';
 import ProjetosPage from './pages/ProjetosPage';
 import SobrePage from './pages/SobrePage';
-import Simulações from './pages/Simulações';
+import Simulacoes from './pages/Simulacoes';
+import Nr1Page from './pages/Nr1Page';
+import NormaPage from './pages/NormaPage';
 import { COMPANY_INFO } from './data/siteData';
 
 export default function App() {
@@ -35,19 +38,21 @@ export default function App() {
   const renderPage = () => {
     switch (currentPath) {
       case '/nr11':
-        return <CatalogPage normKey="nr11" onOpenQuote={openQuote} />;
+        return <NormaPage normKey="nr11" onOpenQuote={openQuote} />;
       case '/nr12':
-        return <CatalogPage normKey="nr12" onOpenQuote={openQuote} />;
+        return <NormaPage normKey="nr12" onOpenQuote={openQuote} />;
       case '/nr35':
-        return <CatalogPage normKey="nr35" onOpenQuote={openQuote} />;
+        return <NormaPage normKey="nr35" onOpenQuote={openQuote} />;
       case '/solucoes':
         return <SolucoesPage onOpenQuote={openQuote} />;
       case '/projetos':
         return <ProjetosPage onOpenQuote={openQuote} />;
       case '/sobre':
         return <SobrePage onOpenQuote={openQuote} />;
-      case '/Simulações':
-        return <Simulações onOpenQuote={openQuote} />;
+      case '/simulacoes':
+        return <Simulacoes onOpenQuote={openQuote} />;
+      case '/nr1':
+        return <Nr1Page onOpenQuote={openQuote} />;
       default:
         return <Home navigate={navigate} onOpenQuote={openQuote} />;
     }

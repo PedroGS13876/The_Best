@@ -1,3 +1,4 @@
+// src/components/Navbar.jsx
 import React, { useState } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import LogoTheBest from './LogoTheBest';
@@ -7,10 +8,11 @@ const NAV_LINKS = [
   { label: 'NR-11', path: '/nr11' },
   { label: 'NR-12', path: '/nr12' },
   { label: 'NR-35', path: '/nr35' },
+  { label: 'NR-1', path: '/nr1' },
   { label: 'Soluções & Tech', path: '/solucoes' },
   { label: 'Projetos', path: '/projetos' },
   { label: 'Sobre', path: '/sobre' },
-  { label: 'Simulações', path: '/Simulações'},
+  { label: 'Simulações', path: '/simulacoes' },
 ];
 
 export default function Navbar({ currentPath, navigate, onOpenQuote }) {
