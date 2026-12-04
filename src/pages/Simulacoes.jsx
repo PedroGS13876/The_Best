@@ -15,7 +15,7 @@ import EspacoImagem from '../components/EspacoImagem';
 // Preencha com o caminho da foto da fábrica em public/images/ quando quiser exibir
 const IMAGEM_SIMULE_FABRICA = {
   src: '',
-  legenda: 'Simule sua fábrica: visualização operacional, indicadores e simulação de capacidade produtiva.',
+  legenda: 'Simule Sua Fábrica: visualização operacional, indicadores e simulação de capacidade produtiva.',
   proporcao: 'aspect-[21/9]',
 };
 
