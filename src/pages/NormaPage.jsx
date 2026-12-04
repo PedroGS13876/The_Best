@@ -101,7 +101,7 @@ export default function NormaPage({ normKey, onOpenQuote }) {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {dados.espacosImagem.map((img) => (
-            <EspacoImagem key={img.id} src="" legenda={img.legenda} proporcao={img.proporcao} />
+            <EspacoImagem key={img.id} src={img.src || ''} legenda={img.legenda} proporcao={img.proporcao} />
           ))}
         </div>
       </section>

@@ -109,7 +109,7 @@ export default function Nr1Page() {
           {dados.espacosImagem.map((img) => (
             <EspacoImagem
               key={img.id}
-              src=""
+              src={img.src || ''}
               legenda={img.legenda}
               proporcao={img.proporcao}
             />

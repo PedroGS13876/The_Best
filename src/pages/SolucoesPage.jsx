@@ -77,7 +77,7 @@ export default function SolucoesPage({ onOpenQuote }) {
         {/* ESPAÇOS DE IMAGEM APPS */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
           {apps.espacosImagem.map((img) => (
-            <EspacoImagem key={img.id} src="" legenda={img.legenda} proporcao={img.proporcao} />
+            <EspacoImagem key={img.id} src={img.src || ''} legenda={img.legenda} proporcao={img.proporcao} />
           ))}
         </div>
       </section>
@@ -131,7 +131,7 @@ export default function SolucoesPage({ onOpenQuote }) {
         {/* ESPAÇOS DE IMAGEM GÊMEOS DIGITAIS */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
           {gemeos.espacosImagem.map((img) => (
-            <EspacoImagem key={img.id} src="" legenda={img.legenda} proporcao={img.proporcao} />
+            <EspacoImagem key={img.id} src={img.src || ''} legenda={img.legenda} proporcao={img.proporcao} />
           ))}
         </div>
       </section>

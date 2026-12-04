@@ -5,14 +5,11 @@ import LogoTheBest from './LogoTheBest';
 
 const NAV_LINKS = [
   { label: 'Início', path: '/' },
-  { label: 'NR-11', path: '/nr11' },
-  { label: 'NR-12', path: '/nr12' },
-  { label: 'NR-35', path: '/nr35' },
-  { label: 'NR-1', path: '/nr1' },
+  { label: 'Treinamentos', path: '/treinamentos' },
   { label: 'Soluções & Tech', path: '/solucoes' },
-  { label: 'Projetos', path: '/projetos' },
+  { label: 'Cases de Sucesso', path: '/cases-de-sucesso' },
+  { label: 'Simule sua fábrica', path: '/simule-sua-fabrica' },
   { label: 'Sobre', path: '/sobre' },
-  { label: 'Simulações', path: '/simulacoes' },
 ];
 
 export default function Navbar({ currentPath, navigate, onOpenQuote }) {
@@ -24,22 +21,35 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isItemActive = (itemPath) => {
+    if (itemPath === '/treinamentos') {
+      return ['/treinamentos', '/nr11', '/nr12', '/nr35', '/nr1'].includes(currentPath);
+    }
+    if (itemPath === '/cases-de-sucesso') {
+      return ['/cases-de-sucesso', '/projetos'].includes(currentPath);
+    }
+    if (itemPath === '/simule-sua-fabrica') {
+      return ['/simule-sua-fabrica', '/simulacoes'].includes(currentPath);
+    }
+    return currentPath === itemPath;
+  };
+
   return (
     <header className="fixed top-4 inset-x-0 z-50 px-4">
       <div className="max-w-7xl mx-auto bg-[#070B28]/85 backdrop-blur-xl border border-white/15 rounded-2xl px-4 sm:px-6 py-3 shadow-2xl flex items-center justify-between">
-        <button onClick={() => handleNav('/')} className="text-left focus:outline-none">
+        <button onClick={() => handleNav('/')} className="text-left focus:outline-none cursor-pointer">
           <LogoTheBest />
         </button>
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((item) => {
-            const active = currentPath === item.path;
+            const active = isItemActive(item.path);
             return (
               <button
                 key={item.path}
                 onClick={() => handleNav(item.path)}
-                className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-all ${
+                className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                   active
                     ? 'bg-white text-[#111B69] font-semibold shadow-sm'
                     : 'text-slate-200 hover:text-white hover:bg-white/10'
@@ -55,7 +65,7 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
         <div className="hidden sm:flex items-center gap-3">
           <button
             onClick={() => onOpenQuote('Orçamento Geral')}
-            className="inline-flex items-center gap-1.5 bg-white text-[#111B69] hover:bg-blue-50 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-md"
+            className="inline-flex items-center gap-1.5 bg-white text-[#111B69] hover:bg-blue-50 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-md cursor-pointer"
           >
             Solicitar Orçamento
             <ArrowUpRight className="w-4 h-4" />
@@ -65,7 +75,7 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
         {/* Mobile Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 rounded-xl text-white hover:bg-white/10"
+          className="lg:hidden p-2 rounded-xl text-white hover:bg-white/10 cursor-pointer"
           aria-label="Abrir menu"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -76,12 +86,12 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
       {mobileOpen && (
         <div className="lg:hidden max-w-7xl mx-auto mt-2 bg-[#070B28]/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-2xl space-y-1">
           {NAV_LINKS.map((item) => {
-            const active = currentPath === item.path;
+            const active = isItemActive(item.path);
             return (
               <button
                 key={item.path}
                 onClick={() => handleNav(item.path)}
-                className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                   active ? 'bg-white text-[#111B69] font-bold' : 'text-slate-200 hover:bg-white/10'
                 }`}
               >
@@ -94,7 +104,7 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
               setMobileOpen(false);
               onOpenQuote('Orçamento Geral');
             }}
-            className="w-full mt-2 bg-white text-[#111B69] font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2"
+            className="w-full mt-2 bg-white text-[#111B69] font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer"
           >
             Solicitar Orçamento
             <ArrowUpRight className="w-4 h-4" />

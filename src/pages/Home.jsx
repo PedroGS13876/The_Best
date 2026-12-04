@@ -11,6 +11,30 @@ import {
 } from 'lucide-react';
 import HeroCanvas from '../components/HeroCanvas';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
+import EspacoImagem from '../components/EspacoImagem';
+
+// Troque esses caminhos pelas suas fotos em public/images/ quando quiser exibir direto
+const HERO_BG_IMAGE = ''; // ex: '/images/hero-fabrica.jpg'
+const RESULTADO_IMAGENS = [
+  {
+    id: 'home-res-1',
+    src: '',
+    legenda: 'Resultado em campo: Adequação NR-12 e proteção de máquinas',
+    proporcao: 'aspect-[4/3]',
+  },
+  {
+    id: 'home-res-2',
+    src: '',
+    legenda: 'Resultado em capacitação: Treinamento técnico e simulação VR',
+    proporcao: 'aspect-[4/3]',
+  },
+  {
+    id: 'home-res-3',
+    src: '',
+    legenda: 'Resultado em tecnologia: Sistemas, dashboards e visualização 3D',
+    proporcao: 'aspect-[4/3]',
+  },
+];
 
 export default function Home({ navigate, onOpenQuote }) {
   const handleCardMove = (e) => {
@@ -20,10 +44,19 @@ export default function Home({ navigate, onOpenQuote }) {
   };
 
   return (
-    <div>
-      {/* HERO ESTILO HORIZONX */}
+    <div className="bg-[#EEF2FF]/55 text-slate-900">
+      {/* HERO COM FOTO DE FUNDO + CAMADA AZUL ESCURA + HEROCANVAS */}
       <section className="relative min-h-[90vh] bg-gradient-to-b from-[#070B28] via-[#0D1554] to-[#111B69] text-white pt-32 pb-20 overflow-hidden flex items-center">
+        {HERO_BG_IMAGE && (
+          <img
+            src={HERO_BG_IMAGE}
+            alt="Ambiente industrial e engenharia The Best"
+            className="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity pointer-events-none"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#070B28]/80 via-[#0D1554]/80 to-[#111B69]/90 pointer-events-none" />
         <HeroCanvas />
+
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide text-blue-200">
@@ -48,14 +81,14 @@ export default function Home({ navigate, onOpenQuote }) {
             <div className="flex flex-wrap gap-3 pt-2">
               <button
                 onClick={() => onOpenQuote('Diagnóstico Técnico')}
-                className="bg-white text-[#111B69] hover:bg-blue-50 font-bold px-6 py-3.5 rounded-xl inline-flex items-center gap-2 shadow-xl transition-all"
+                className="bg-white text-[#111B69] hover:bg-blue-50 font-bold px-6 py-3.5 rounded-xl inline-flex items-center gap-2 shadow-xl transition-all cursor-pointer"
               >
                 Solicitar Orçamento Técnico
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 onClick={() => navigate('/projetos')}
-                className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition-all"
+                className="bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition-all cursor-pointer"
               >
                 Ver Projetos e Antes & Depois
               </button>
@@ -134,10 +167,10 @@ export default function Home({ navigate, onOpenQuote }) {
       {/* BENTO GRID DAS ÁREAS PRINCIPAIS */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
         <div className="max-w-2xl mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#111B69] bg-blue-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#111B69] bg-blue-100 px-3 py-1 rounded-full">
             Nossas Especialidades
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#070B28] mt-3">
             Catálogo técnico e soluções sob medida
           </h2>
           <p className="text-slate-600 mt-2">
@@ -175,19 +208,19 @@ export default function Home({ navigate, onOpenQuote }) {
                 key={card.path}
                 onMouseMove={handleCardMove}
                 onClick={() => navigate(card.path)}
-                className="spotlight-card cursor-pointer bg-white border border-slate-200 hover:border-[#111B69] rounded-3xl p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group"
+                className="spotlight-card cursor-pointer bg-white border border-blue-900/15 hover:border-[#111B69] rounded-3xl p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group"
               >
                 <div>
                   <div className="w-12 h-12 rounded-2xl bg-[#111B69] text-white flex items-center justify-center mb-5">
                     <Icon className="w-6 h-6" />
                   </div>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#111B69]">{card.tag}</span>
-                  <h3 className="text-xl font-bold text-slate-900 mt-1 group-hover:text-[#111B69] transition-colors">
+                  <h3 className="text-xl font-bold text-[#070B28] mt-1 group-hover:text-[#111B69] transition-colors">
                     {card.title}
                   </h3>
                   <p className="text-sm text-slate-600 mt-2 leading-relaxed">{card.desc}</p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-bold text-[#111B69]">
+                <div className="mt-6 pt-4 border-t border-blue-900/10 flex items-center justify-between text-sm font-bold text-[#111B69]">
                   <span>Acessar catálogo {card.path}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -219,13 +252,13 @@ export default function Home({ navigate, onOpenQuote }) {
           <div
             onMouseMove={handleCardMove}
             onClick={() => navigate('/solucoes')}
-            className="spotlight-card cursor-pointer bg-slate-900 text-white rounded-3xl p-7 shadow-lg hover:shadow-2xl transition-all flex flex-col justify-between"
+            className="spotlight-card cursor-pointer bg-[#070B28] text-white rounded-3xl p-7 shadow-lg hover:shadow-2xl transition-all flex flex-col justify-between border border-blue-400/15"
           >
             <div>
               <Glasses className="w-8 h-8 text-blue-400 mb-4" />
               <span className="text-xs font-bold uppercase tracking-wider text-blue-300">Indústria 4.0</span>
               <h3 className="text-xl font-bold mt-1">Gêmeos Digitais em VR</h3>
-              <p className="text-sm text-slate-300 mt-2">
+              <p className="text-sm text-blue-100/80 mt-2">
                 Treinamentos imersivos em Realidade Virtual com +40% de engajamento e retenção.
               </p>
             </div>
@@ -237,12 +270,12 @@ export default function Home({ navigate, onOpenQuote }) {
           <div
             onMouseMove={handleCardMove}
             onClick={() => navigate('/solucoes')}
-            className="spotlight-card cursor-pointer bg-white border border-slate-200 hover:border-[#111B69] rounded-3xl p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+            className="spotlight-card cursor-pointer bg-white border border-blue-900/15 hover:border-[#111B69] rounded-3xl p-7 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
           >
             <div>
               <BarChart3 className="w-8 h-8 text-[#111B69] mb-4" />
               <span className="text-xs font-bold uppercase tracking-wider text-[#111B69]">Dados & Processos</span>
-              <h3 className="text-xl font-bold text-slate-900 mt-1">Dashboards BI & Engenharia</h3>
+              <h3 className="text-xl font-bold text-[#070B28] mt-1">Dashboards BI & Engenharia</h3>
               <p className="text-sm text-slate-600 mt-2">
                 Indicadores em tempo real, automação de processos, Lean Manufacturing e melhoria contínua.
               </p>
@@ -252,10 +285,41 @@ export default function Home({ navigate, onOpenQuote }) {
             </span>
           </div>
         </div>
+
+        {/* VITRINE ENXUTA DE RESULTADOS COM IMAGENS */}
+        <div className="mt-16 bg-white/90 rounded-3xl border border-blue-900/15 p-7 sm:p-9 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#111B69]">
+                Resultados na Prática
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-[#070B28] mt-1">
+                O que entregamos em campo e tecnologia
+              </h3>
+            </div>
+            <button
+              onClick={() => navigate('/projetos')}
+              className="text-sm font-bold text-[#111B69] hover:underline inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              Ver todos os projetos <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {RESULTADO_IMAGENS.map((item) => (
+              <EspacoImagem
+                key={item.id}
+                src={item.src}
+                legenda={item.legenda}
+                proporcao={item.proporcao}
+              />
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* COMPARADOR ANTES E DEPOIS NA HOME */}
-      <section className="bg-slate-50 py-20 border-t border-slate-200/70">
+      <section className="bg-[#E0E7FF]/55 py-20 border-t border-blue-900/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           <BeforeAfterSlider />
         </div>
