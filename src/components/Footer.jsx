@@ -37,7 +37,7 @@ function InstagramIcon({ className = 'w-4 h-4' }) {
 }
 
 export default function Footer({ navigate, onOpenQuote }) {
-  const emailContato = 'administrativo@dbs.com';
+  const emailContato = 'administrativo@thebestengprod.com.br';
   const instagramHandle = (CONTATOS.instagram || '@thebest.engprod').replace(/^@/, '');
   const instagramHref = `https://www.instagram.com/${instagramHandle}/`;
   const whatsappHref = `https://wa.me/${CONTATOS.whatsappPrincipal}?text=${encodeURIComponent(
