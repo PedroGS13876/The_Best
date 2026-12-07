@@ -1,138 +1,209 @@
+// src/components/QuoteModal.jsx
 import React, { useState, useEffect } from 'react';
-import { X, MessageCircle, Mail, CheckCircle2 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/siteData';
+import { X, CheckCircle2, AlertCircle, Send } from 'lucide-react';
 
-export default function QuoteModal({ isOpen, onClose, defaultService = '' }) {
-  const [name, setName] = useState('');
-  const [company, setCompany] = useState('');
-  const [service, setService] = useState(defaultService);
-  const [details, setDetails] = useState('');
+const ESTADO_INICIAL = {
+  nome: '',
+  empresa: '',
+  telefone: '',
+  necessidade: '',
+};
+
+// Hook/função reservada no site para integração futura com a API do CRM
+async function enviarParaCRM(payload) {
+  const crmEndpoint = import.meta.env.VITE_CRM_API_URL;
+  if (!crmEndpoint) {
+    return { ok: true, pendenteIntegracao: true, payload };
+  }
+
+  const response = await fetch(crmEndpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error('Falha ao enviar para o CRM');
+  }
+
+  return response.json().catch(() => ({ ok: true }));
+}
+
+export default function QuoteModal({ isOpen, onClose }) {
+  const [form, setForm] = useState(ESTADO_INICIAL);
+  const [enviando, setEnviando] = useState(false);
+  const [status, setStatus] = useState(null);
 
   useEffect(() => {
-    setService(defaultService || 'Adequação NR-12');
-  }, [defaultService]);
+    if (isOpen) {
+      setStatus(null);
+    }
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
-  const buildMessage = () => {
-    return `Olá, equipe The Best Inova Simples! Gostaria de solicitar um orçamento.\n\n*Nome:* ${name || 'Não informado'}\n*Empresa:* ${company || 'Não informada'}\n*Área / Serviço:* ${service}\n*Detalhes:* ${details || 'Gostaria de agendar uma conversa técnica.'}`;
+  const handleChange = (campo, valor) => {
+    setForm((prev) => ({ ...prev, [campo]: valor }));
+    if (status) setStatus(null);
   };
 
-  const handleWhatsApp = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const url = `https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(buildMessage())}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-    onClose();
-  };
 
-  const handleEmail = () => {
-    const subject = encodeURIComponent(`Solicitação de Orçamento - ${service} (${company || name || 'Site'})`);
-    const body = encodeURIComponent(buildMessage().replace(/\*/g, ''));
-    window.location.href = `mailto:${COMPANY_INFO.email}?subject=${subject}&body=${body}`;
-    onClose();
+    if (
+      !form.nome.trim() ||
+      !form.empresa.trim() ||
+      !form.telefone.trim() ||
+      !form.necessidade.trim()
+    ) {
+      setStatus({
+        tipo: 'erro',
+        texto: 'Preencha Nome, Empresa, Telefone e Descreva sua necessidade.',
+      });
+      return;
+    }
+
+    setEnviando(true);
+    setStatus(null);
+
+    try {
+      await enviarParaCRM({
+        nome: form.nome.trim(),
+        empresa: form.empresa.trim(),
+        telefone: form.telefone.trim(),
+        necessidade: form.necessidade.trim(),
+        dataEnvio: new Date().toISOString(),
+      });
+
+      setStatus({
+        tipo: 'sucesso',
+        texto: 'Solicitação enviada com sucesso.',
+      });
+      setForm(ESTADO_INICIAL);
+    } catch (err) {
+      setStatus({
+        tipo: 'erro',
+        texto: err?.message || 'Não foi possível enviar no momento.',
+      });
+    } finally {
+      setEnviando(false);
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100"
-          aria-label="Fechar"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        <span className="text-xs font-bold uppercase tracking-wider text-[#111B69] bg-blue-50 px-3 py-1 rounded-full">
-          Atendimento Técnico Direto
-        </span>
-        <h3 className="text-2xl font-extrabold text-slate-900 mt-3">
-          Solicitar Orçamento
-        </h3>
-        <p className="text-sm text-slate-600 mt-1">
-          Preencha os dados abaixo para iniciar seu atendimento imediato com nossa engenharia.
-        </p>
-
-        <form onSubmit={handleWhatsApp} className="mt-5 space-y-4">
+    <div className="fixed inset-0 z-50 bg-[#070B28]/80 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="w-full max-w-lg bg-white rounded-3xl border border-blue-900/20 shadow-2xl overflow-hidden">
+        <div className="bg-gradient-to-br from-[#070B28] via-[#111B69] to-[#172554] text-white px-6 py-5 flex items-center justify-between border-b border-blue-400/15">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Seu Nome</label>
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-blue-200 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded-full">
+              Atendimento Técnico Direto
+            </span>
+            <h2 className="text-xl font-extrabold mt-1.5">Solicitar Orçamento</h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Fechar modal"
+            className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="p-6 space-y-4 text-slate-800 bg-[#EEF2FF]/35">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wide text-[#070B28] mb-1.5">
+              Nome
+            </label>
             <input
               type="text"
               required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              value={form.nome}
+              onChange={(e) => handleChange('nome', e.target.value)}
               placeholder="Ex.: Carlos Silva"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#111B69] focus:outline-none"
+              className="w-full rounded-xl border border-blue-900/20 bg-white focus:border-[#111B69] focus:ring-2 focus:ring-[#111B69]/15 px-4 py-2.5 text-sm outline-none transition-all"
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Empresa</label>
+              <label className="block text-xs font-bold uppercase tracking-wide text-[#070B28] mb-1.5">
+                Empresa
+              </label>
               <input
                 type="text"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
+                required
+                value={form.empresa}
+                onChange={(e) => handleChange('empresa', e.target.value)}
                 placeholder="Nome da empresa"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#111B69] focus:outline-none"
+                className="w-full rounded-xl border border-blue-900/20 bg-white focus:border-[#111B69] focus:ring-2 focus:ring-[#111B69]/15 px-4 py-2.5 text-sm outline-none transition-all"
               />
             </div>
+
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">Serviço / Norma</label>
-              <select
-                value={service}
-                onChange={(e) => setService(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#111B69] focus:outline-none bg-white"
-              >
-                <option value="NR-11 (Talhas e Movimentação de Cargas)">NR-11 (Talhas e Cargas)</option>
-                <option value="NR-12 (Segurança em Máquinas)">NR-12 (Máquinas e Equipamentos)</option>
-                <option value="NR-35 (Trabalho em Altura)">NR-35 (Trabalho em Altura)</option>
-                <option value="Engenharia e Projetos Industriais">Engenharia e Projetos Industriais</option>
-                <option value="Aplicativos Personalizados / Sistemas">Aplicativos Personalizados</option>
-                <option value="Dashboards BI e Automação">Dashboards BI e Automação</option>
-                <option value="Gêmeos Digitais / Treinamento VR">Gêmeos Digitais / VR</option>
-              </select>
+              <label className="block text-xs font-bold uppercase tracking-wide text-[#070B28] mb-1.5">
+                Telefone
+              </label>
+              <input
+                type="tel"
+                required
+                value={form.telefone}
+                onChange={(e) => handleChange('telefone', e.target.value)}
+                placeholder="(11) 99999-9999"
+                className="w-full rounded-xl border border-blue-900/20 bg-white focus:border-[#111B69] focus:ring-2 focus:ring-[#111B69]/15 px-4 py-2.5 text-sm outline-none transition-all"
+              />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 uppercase mb-1">
-              Descreva sua necessidade (opcional)
+            <label className="block text-xs font-bold uppercase tracking-wide text-[#070B28] mb-1.5">
+              Descreva sua necessidade
             </label>
             <textarea
-              rows="3"
-              value={details}
-              onChange={(e) => setDetails(e.target.value)}
+              rows={4}
+              required
+              value={form.necessidade}
+              onChange={(e) => handleChange('necessidade', e.target.value)}
               placeholder="Quantidade de máquinas, equipamentos, prazo desejado ou dúvida técnica..."
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[#111B69] focus:outline-none"
+              className="w-full rounded-xl border border-blue-900/20 bg-white focus:border-[#111B69] focus:ring-2 focus:ring-[#111B69]/15 px-4 py-2.5 text-sm outline-none transition-all resize-none"
             />
           </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row gap-3">
-            <button
-              type="submit"
-              className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 transition-colors shadow-lg"
+          {status && (
+            <div
+              className={`rounded-2xl p-3.5 text-xs font-semibold flex items-center gap-2 border ${
+                status.tipo === 'sucesso'
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                  : 'bg-rose-50 text-rose-800 border-rose-200'
+              }`}
             >
-              <MessageCircle className="w-4 h-4" />
-              Enviar via WhatsApp
-            </button>
+              {status.tipo === 'sucesso' ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              ) : (
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+              )}
+              <span>{status.texto}</span>
+            </div>
+          )}
+
+          <div className="pt-2 flex items-center justify-end gap-3">
             <button
               type="button"
-              onClick={handleEmail}
-              className="flex-1 bg-[#111B69] hover:bg-[#1E2F97] text-white font-bold text-sm py-3 px-4 rounded-xl inline-flex items-center justify-center gap-2 transition-colors"
+              onClick={onClose}
+              className="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#070B28] bg-blue-100/70 hover:bg-blue-100 transition-colors cursor-pointer"
             >
-              <Mail className="w-4 h-4" />
-              Enviar por E-mail
+              Fechar
+            </button>
+            <button
+              type="submit"
+              disabled={enviando}
+              className="inline-flex items-center gap-2 bg-[#111B69] hover:bg-[#070B28] disabled:opacity-60 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-md transition-all cursor-pointer"
+            >
+              <Send className="w-4 h-4" />
+              {enviando ? 'Enviando...' : 'Enviar Solicitação'}
             </button>
           </div>
         </form>
-
-        <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-          <span className="inline-flex items-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Resposta rápida da engenharia
-          </span>
-          <span>{COMPANY_INFO.phoneDisplay}</span>
-        </div>
       </div>
     </div>
   );

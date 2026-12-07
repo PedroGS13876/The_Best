@@ -36,13 +36,13 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
 
   return (
     <header className="fixed top-4 inset-x-0 z-50 px-4">
-      <div className="max-w-7xl mx-auto bg-[#070B28]/85 backdrop-blur-xl border border-white/15 rounded-2xl px-4 sm:px-6 py-3 shadow-2xl flex items-center justify-between">
+      <div className="max-w-7xl mx-auto bg-[#04071A]/95 backdrop-blur-xl border border-blue-400/20 rounded-2xl px-4 sm:px-6 py-3 shadow-2xl flex items-center justify-between">
         <button onClick={() => handleNav('/')} className="text-left focus:outline-none cursor-pointer">
           <LogoTheBest />
         </button>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1 bg-[#070B28] border border-blue-900/60 p-1 rounded-2xl">
           {NAV_LINKS.map((item) => {
             const active = isItemActive(item.path);
             return (
@@ -52,7 +52,7 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
                 className={`px-3.5 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer ${
                   active
                     ? 'bg-white text-[#111B69] font-semibold shadow-sm'
-                    : 'text-slate-200 hover:text-white hover:bg-white/10'
+                    : 'text-blue-100/85 hover:text-white hover:bg-[#111B69]/70'
                 }`}
               >
                 {item.label}
@@ -75,7 +75,7 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
         {/* Mobile Toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 rounded-xl text-white hover:bg-white/10 cursor-pointer"
+          className="lg:hidden p-2 rounded-xl text-white hover:bg-[#111B69]/60 cursor-pointer"
           aria-label="Abrir menu"
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -84,7 +84,7 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden max-w-7xl mx-auto mt-2 bg-[#070B28]/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-2xl space-y-1">
+        <div className="lg:hidden max-w-7xl mx-auto mt-2 bg-[#04071A]/98 backdrop-blur-xl border border-blue-400/20 rounded-2xl p-4 shadow-2xl space-y-1">
           {NAV_LINKS.map((item) => {
             const active = isItemActive(item.path);
             return (
@@ -92,7 +92,7 @@ export default function Navbar({ currentPath, navigate, onOpenQuote }) {
                 key={item.path}
                 onClick={() => handleNav(item.path)}
                 className={`w-full text-left px-4 py-3 rounded-xl text-sm font-medium transition-all cursor-pointer ${
-                  active ? 'bg-white text-[#111B69] font-bold' : 'text-slate-200 hover:bg-white/10'
+                  active ? 'bg-white text-[#111B69] font-bold' : 'text-blue-100 hover:bg-[#111B69]/70'
                 }`}
               >
                 {item.label}

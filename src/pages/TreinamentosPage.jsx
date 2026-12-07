@@ -19,15 +19,10 @@ const NORMAS_LISTA = [
   { key: 'nr1', codigo: 'NR-1', nome: 'Gestão de Riscos Psicossociais e GRO/PGR' },
 ];
 
-export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote }) {
+export default function TreinamentosPage({ onOpenQuote }) {
   const [busca, setBusca] = useState('');
-  const [normaAtiva, setNormaAtiva] = useState(initialNorma);
-  const [abertos, setAbertos] = useState({
-    nr11: true,
-    nr12: true,
-    nr35: true,
-    nr1: true,
-  });
+  const [normaDestaque, setNormaDestaque] = useState('');
+  const [abertos, setAbertos] = useState({});
 
   const toggleItem = (key) => {
     setAbertos((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -57,12 +52,11 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
     });
   }, [busca]);
 
-  const selecionarFiltroRapido = (key) => {
-    setNormaAtiva(key);
-    setAbertos((prev) => ({ ...prev, [key]: true }));
+  const selecionarAtalhoRapido = (key) => {
+    setNormaDestaque(key);
     const el = document.getElementById(`norma-${key}`);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   };
 
@@ -82,7 +76,7 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
 
           <p className="text-blue-100/90 text-base sm:text-lg mt-4 max-w-3xl leading-relaxed">
             Consulte os requisitos, frentes práticas e soluções de <strong>NR-11, NR-12, NR-35 e NR-1</strong>.
-            Use a busca ou abra a norma desejada para ver os detalhes.
+            Use a busca ou clique na setinha da norma para expandir os detalhes.
           </p>
 
           {/* BARRA DE PESQUISA */}
@@ -111,12 +105,12 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
             {/* ATALHOS RÁPIDOS DE NORMA */}
             <div className="flex flex-wrap gap-2 mt-4">
               {NORMAS_LISTA.map((item) => {
-                const ativa = normaAtiva === item.key;
+                const ativa = normaDestaque === item.key;
                 return (
                   <button
                     key={item.key}
                     type="button"
-                    onClick={() => selecionarFiltroRapido(item.key)}
+                    onClick={() => selecionarAtalhoRapido(item.key)}
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       ativa
                         ? 'bg-white text-[#111B69] shadow-sm'
@@ -132,8 +126,8 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
         </div>
       </section>
 
-      {/* LISTA EXPANSÍVEL DE NORMAS */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      {/* LISTA EXPANSÍVEL DE NORMAS (FECHADA POR PADRÃO) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-5">
         {normasFiltradas.length === 0 ? (
           <div className="bg-white rounded-3xl border border-blue-900/15 p-10 text-center shadow-sm">
             <p className="text-base font-bold text-[#070B28]">
@@ -153,20 +147,18 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
         ) : (
           normasFiltradas.map((item) => {
             const dados = CONTEUDO_ROTAS[item.key];
-            const estaAberta = busca.trim().length > 0 ? true : !!abertos[item.key];
+            const estaAberta = !!abertos[item.key];
 
             return (
               <article
                 key={item.key}
                 id={`norma-${item.key}`}
-                className="bg-white rounded-3xl border border-blue-900/15 shadow-sm overflow-hidden scroll-mt-28"
+                className={`bg-white rounded-3xl border transition-all shadow-sm overflow-hidden scroll-mt-28 ${
+                  normaDestaque === item.key ? 'border-[#111B69] ring-2 ring-[#111B69]/15' : 'border-blue-900/15'
+                }`}
               >
-                {/* CABEÇALHO EXPANSÍVEL */}
-                <button
-                  type="button"
-                  onClick={() => toggleItem(item.key)}
-                  className="w-full p-6 sm:p-8 flex items-center justify-between gap-4 text-left hover:bg-blue-50/50 transition-colors cursor-pointer"
-                >
+                {/* CABEÇALHO COMPACTO COM SETINHA À DIREITA */}
+                <div className="p-6 sm:p-7 flex items-center justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-extrabold uppercase tracking-wider bg-[#111B69] text-white px-3 py-1 rounded-lg">
@@ -184,19 +176,27 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
                     </p>
                   </div>
 
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-900/15 text-[#111B69] flex items-center justify-center shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(item.key)}
+                    aria-label={estaAberta ? `Recolher ${item.codigo}` : `Expandir ${item.codigo}`}
+                    className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                      estaAberta
+                        ? 'bg-[#111B69] border-[#111B69] text-white'
+                        : 'bg-blue-50 border-blue-900/15 text-[#111B69] hover:bg-blue-100'
+                    }`}
+                  >
                     <ChevronDown
                       className={`w-5 h-5 transition-transform duration-200 ${
                         estaAberta ? 'rotate-180' : ''
                       }`}
                     />
-                  </div>
-                </button>
+                  </button>
+                </div>
 
                 {/* CONTEÚDO EXPANSÍVEL */}
                 {estaAberta && (
-                  <div className="px-6 sm:px-8 pb-8 pt-2 border-t border-blue-900/10 space-y-8">
-                    {/* DOR VS SOLUÇÃO */}
+                  <div className="px-6 sm:px-8 pb-8 pt-4 border-t border-blue-900/10 space-y-8">
                     {dados.dorVsSolucao && (
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                         {dados.dorVsSolucao.map((bloco, idx) => (
@@ -225,7 +225,6 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
                       </div>
                     )}
 
-                    {/* FRENTES DE ATUAÇÃO (NR-11, NR-12, NR-35) */}
                     {dados.frentesAtuacao && (
                       <div>
                         <h3 className="text-base font-bold text-[#070B28] mb-4">
@@ -252,7 +251,6 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
                       </div>
                     )}
 
-                    {/* ETAPAS (NR-1) */}
                     {dados.etapas && (
                       <div>
                         <h3 className="text-base font-bold text-[#070B28] mb-4">
@@ -279,7 +277,6 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
                       </div>
                     )}
 
-                    {/* IMAGENS DA NORMA */}
                     {dados.espacosImagem && dados.espacosImagem.length > 0 && (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {dados.espacosImagem.map((img) => (
@@ -293,7 +290,6 @@ export default function TreinamentosPage({ initialNorma = 'nr11', onOpenQuote })
                       </div>
                     )}
 
-                    {/* CTA DA NORMA */}
                     <div className="pt-2 flex justify-end">
                       <button
                         type="button"
